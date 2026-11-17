@@ -1,2 +1,2 @@
-Proyecto de Fenómenos de Transporte IIQ2003 - Grupo 8
-Integrantes: Pedro de la Barra, José Ignacio Moreno y Lucas Olate 
+Proyecto de Fenómenos de Transporte (IIQ2003) acerca de Adsorción de Hidrógeno en adsorbentes porosos
+Pedro de la Barra, José Ignacio Moreno y Lucas Olate - Grupo 8

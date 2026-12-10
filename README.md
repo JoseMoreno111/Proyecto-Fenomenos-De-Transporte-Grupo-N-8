@@ -4,7 +4,7 @@
 **Descripción general breve del proyecto y su relevancia sustentable:**
 El hidrógeno verde ($H_2$) se perfila como una de las opciones más prometedoras para descarbonizar sectores \textit{hard to abate} como la siderurgía, el transporte pesado y la aviación [1]. Principalmente, por su alta densidad energética gravimétrica (120 MJ/kg) [2, 3]. No obstante, su baja densidad gravimétrica a condiciones ambientales dificulta su almacenamiento de forma eficiente y segura [2, 4].
 
-Para atender dicho desafío, recientemente se propone la alternativa de la fisisorción sobre carbón activado (AX-21) que logra densidades volumétricas comparables a alternativas, como la compresión y la licuefacción criogénica, a presiones menores y con menor riesgo de fugas [4]. Sin embargo, esta nueva solución se enfrenta a la problemática de los \textit{hot spots} en el núcleo del tanque que se producen por la pobre conducción de calor del lecho poroso y la natureleza exotérmica de la adsorción y que provocan una pérdida de la capacidad útil (20 - 25\%) [4, 5, 6].
+Para atender dicho desafío, recientemente se propone la alternativa de la fisisorción sobre carbón activado (AX-21) que logra densidades volumétricas comparables a alternativas, como la compresión y la licuefacción criogénica, a presiones menores y con menor riesgo de fugas [4]. Sin embargo, esta nueva solución se enfrenta a la problemática de los *hot spots* en el núcleo del tanque que se producen por la pobre conducción de calor del lecho poroso y la natureleza exotérmica de la adsorción y que provocan una pérdida de la capacidad útil (20 - 25\%) [4, 5, 6].
 
 Chile ha tomado la bandera de la carbono neutralidad para el 2050 y uno de sus pilares para lograrlo se concentra en el ($H_2$) [7, 8], con una demanda estimada de 331.200 toneladas para el año 2030 y concentrada principalmente en la Región de Antofagasta en la minería y en la producción de amoníaco verde. Lamentablemente la incertidumbre de la demanda ha ralentizado iniciativas en aquella zona (HyEx y proyecto INNA) [9, 10], por lo que un modelo capaz de optimizar tiempos de recarga, dimensionar tanques y evaluar sistemas de refrigeración antes de invertir en la construcción es fundamental.
 
@@ -16,10 +16,19 @@ El modelo contempla un estanque cilíndrico de largo L, radio interior R_i y par
 A continuación esta el esquema del tanque con su fluxes respectivos:
 \# Foto
 
-Supuestos adoptados para la modelación:
-- Simetría axial: 
+**Justificación de un modelo 2D transiente:** un modelo que considere la conducción axial permite ubicar el *hot spot* al interior del tanque y los gradientes térmicos cerca de los extremos, con un costo menor que un CFD 3D. Se justifica el análisis al interior del tanque por el valor $Bi \approx 3.9 \gg Bi_w$ que significa que la resistencia interna domina por sobre la externa y un valor de $Fo \approx 0.76$ que justifica un estado no estacionario en la operación de recarga.
 
-Ecuación gobernante y balances relevantes:
+**Supuestos adoptados para la modelación:**
+- **Simetría axial:** se considera que las propiedades no varían en la dirección angular $\theta$, debido a la geometría cilíndrica del estanque, empaquetamiento uniforme del lecho poroso y entrada de gas alineada con eje central, por lo que el sistema queda en función de las componentes r y z.
+- **Presión espacialmente uniforme:** la presión en el sistema depende únicamente del tiempo P(t) acorde a la caracterización experimental realizada por Xiao et al. [6].
+- **Equilibrio térmico local:** el hidrógeno gaseoso y el carbón activado se encuentran a una misma temperatura local, por el reducido tamaño de los pellets y la elevada área superficial [4].
+- **Equilibrio de adsorción:** la cantidad de hidrógeno adsorbido se determina mediante una isoterma dependiente de la presión y la temperatura, esto es porque se cumple que $\tau_{LDF} \ll \tau_{cond}$ con $\tau_{LDF} \sim 10^{-1} s$, el tiempo característico de la cinética intrapellet y $\tau_{cond} \sim 10^3 s$, el tiempo característico de la conducción térmica para el modelo original \cite{1}. De esta manera se confirma que la dinámina del modelo esta dominada por la transferencia de calor y no por la cinética de adsorción.
+- **Gas ideal:** se considera que el hidrógeno sigue un comportamiento de gas ideal por el rango de temperaturas (280 - 340 K) y las presiones moderadas ($<20$ MPa) que contempla el modelo [6].
+- **Propiedades térmicas constantes:** para el rango de estudio del modelo (280 - 340 K), se consideran estas propiedades como constantes, pues las variaciones son del orden del 3\% [2].
+- **Advección simplificada:** No se resuelve el campo de velocidades del hidrógeno. La contribución energética de la entrada de gas se representa mediante una fuente volumétrica equivalente, siguiendo el modelo original [2].
+- **Submodelo térmico para las paredes del tanque:** considerando las dimensiones del modelo original, la pared de acero tiene un espesor reducido, lo que se traduce en un número de Biot bajo ($Bi_w \ll 0.1$), por lo que se puede asumir temperatura uniforme en todo el espesor metálico y que sólo presenta variación en el tiempo [2].
+
+**Ecuación gobernante y balances relevantes:** 
 
 $$
 C \frac{\partial T}{\partial t} = k_{eff}\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\partial^2 T}{\partial z^2}\right] + \rho_s (1-\epsilon_b)\Delta H\frac{\partial n_a}{\partial t} + \frac{\max(\dot{m},0)}{V}\hat{c}_{pg} (T_{H_{2}}-T) + \epsilon_b \frac{dP}{dt}
@@ -120,7 +129,11 @@ $$
 $$
 
 **Descripción del método numérico utilizado en profundidad:**
-. 
+
+
+
+
+
 
 **Análisis de independencia de grilla que justifique la discretización utilizada:**
 .

@@ -20,6 +20,7 @@ Supuestos adoptados para la modelación:
 - Simetría axial: 
 
 Ecuación gobernante y balances relevantes:
+
 $$
 C \frac{\partial T}{\partial t} = k_{eff}\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\partial^2 T}{\partial z^2}\right] + \rho_s (1-\epsilon_b)\Delta H\frac{\partial n_a}{\partial t} + \frac{\max(\dot{m},0)}{V}\hat{c}_{pg} (T_{H_{2}}-T) + \epsilon_b \frac{dP}{dt}
 $$
@@ -32,7 +33,7 @@ $$
 k_{eff} = (1-\epsilon_b)k_s + \epsilon_bk_g
 $$
 
-**Balances de masa para la fase adsorbida y continuidad [1]**
+**Balances de masa para la fase adsorbida y continuidad [2]**
 
 $$
 \frac{dm_{\text{ads}}}{dt} = (1 - \epsilon_b)\rho_s V M_{H_2} \frac{d\overline{n}_a}{dt}
@@ -46,19 +47,19 @@ $$
 \epsilon_b V \frac{d\overline{\rho}_g}{dt} = \dot{m} - (1 - \epsilon_b)\rho_s V M_{H_2} \frac{d\overline{n}_a}{dt}
 $$
 
-**Presión en base a la ley de los Gases Ideales [1]**
+**Presión en base a la ley de los Gases Ideales [2]**
 
 $$
 P(t) = \frac{\overline{\rho}_g(t) R T_H(t)}{M_{H_2}}
 $$
 
-**Temperatura media armónica volumétrica [1]**
+**Temperatura media armónica volumétrica [2]**
 
 $$
 T_H(t) = \left[ \frac{1}{V} \int_V \frac{dV}{T(r,z,t)} \right]^{-1} = \left[ \frac{2}{R_i^2 L} \int_0^L \int_0^{R_i} \frac{r}{T(r,z,t)}\, dr\, dz \right]^{-1}
 $$
 
-**Sub-modelo dinámico para la pared [1]**
+**Sub-modelo dinámico para la pared [2]**
 
 $$
 m_w \hat{c}_{pw} \frac{d\overline{T}_w}{dt} = \frac{k_w A_i \left(\overline{T}(R_i^+, t) - \overline{T}_w\right)}{e/2} - A_o \left(\frac{e/2}{k_w} + \frac{1}{h}\right)^{-1} \left(\overline{T}_w - T_\infty\right)
@@ -66,7 +67,7 @@ $$
 
 Para calcular $n_a$ se probarán dos ecuaciones de equilibrio de adsorción:
 
-**Dubinin-Astakhov Modificada [1, 7]**
+**Dubinin-Astakhov Modificada [2, 3]**
 
 $$
 n_a(T,P) = n_{0}\cdot \exp\left[-\left[\frac{RT}{\alpha+\beta T}\right]^{m} \ln^{m}\left(\frac{P_{ref}}{P}\right)\right], \quad \Delta H = \alpha \left[\ln\left(\frac{n_0}{n_a}\right)\right]^{1/m}
@@ -76,19 +77,19 @@ $$
 
 Asumiendo que el sistema está en equilibrio térmico y mecánico inicialmente, se tiene que:
 
-**Temperatura uniforme al interior del tanque [1]**
+**Temperatura uniforme al interior del tanque [2]**
 
 $$
 T(r,z,t = 0) = T_0
 $$
 
-**Temperatura de la pared [1]**
+**Temperatura de la pared [2]**
 
 $$
 T(z,t = 0) = T_{w0} = T_0
 $$
 
-**Presión inicial conocida [1]**
+**Presión inicial conocida [2]**
 
 $$
 P(t=0) = P_0
@@ -96,13 +97,13 @@ $$
 
 ### Condiciones de borde
 
-**Simetría axial en eje central [1]**
+**Simetría axial en eje central [2]**
 
 $$
 \left. \frac{\partial T}{\partial r} \right|_{r=0, z, t} = 0
 $$
 
-**Continuidad del flujo de calor en la interfaz lecho-pared [1]**
+**Continuidad del flujo de calor en la interfaz lecho-pared [2]**
 
 $$
 {- k_{eff} \left. \frac{\partial T}{\partial r} \right|_{r=R^-, z, t} = k_w \frac{T(R^+, z, t) - \overline{T}_w(t)}{e/2}}

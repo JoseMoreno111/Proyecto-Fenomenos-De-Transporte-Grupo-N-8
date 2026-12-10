@@ -22,81 +22,103 @@ Supuestos adoptados para la modelación:
 Ecuación gobernante y balances relevantes:
 
 \textbf{Ecuación gobernante \cite{1}}
-\begin{equation}
-    C \frac{\partial T}{\partial t} = k_{eff}\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\partial^2 T}{\partial z^2}\right] + \rho_s (1-\epsilon_b)\Delta H\frac{\partial n_a}{\partial t} + \frac{max(\dot{m},0)}{V}\hat{c}_{pg} (T_{H_{2}}-T) + \epsilon_b \frac{dP}{dt}
-\end{equation}
-\begin{equation*}
-    C = \rho_s(1-\epsilon_b)\hat{C}_{ps} +\rho_g \epsilon_b \hat{C}_{pg} + n_{a} \rho_s (1-\epsilon_b)M_{H_2}\hat{C}_{vg}
-\end{equation*}
-\begin{equation*}
-    k_{eff} = (1-\epsilon_b)k_s + \epsilon_bk_g
-\end{equation*}
+$$
+C \frac{\partial T}{\partial t} = k_{eff}\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\partial^2 T}{\partial z^2}\right] + \rho_s (1-\epsilon_b)\Delta H\frac{\partial n_a}{\partial t} + \frac{\max(\dot{m},0)}{V}\hat{c}_{pg} (T_{H_{2}}-T) + \epsilon_b \frac{dP}{dt}
+$$
 
-\textbf{Balances de masa para la fase adsorbida y continuidad \cite{1}}
-\begin{equation}
+$$
+C = \rho_s(1-\epsilon_b)\hat{C}_{ps} +\rho_g \epsilon_b \hat{C}_{pg} + n_{a} \rho_s (1-\epsilon_b)M_{H_2}\hat{C}_{vg}
+$$
+
+$$
+k_{eff} = (1-\epsilon_b)k_s + \epsilon_bk_g
+$$
+
+**Balances de masa para la fase adsorbida y continuidad [1]**
+
+$$
 \frac{dm_{\text{ads}}}{dt} = (1 - \epsilon_b)\rho_s V M_{H_2} \frac{d\overline{n}_a}{dt}
-\end{equation}
+$$
 
-\begin{equation}
+$$
 \overline{n}_a(t) = \frac{1}{V} \int_V n_a(r,z,t)\, dV = \frac{2}{R_i^2 L} \int_0^L \int_0^{R_i} n_a(r,z,t)\, r\, dr\, dz
-\end{equation}
+$$
 
-\begin{equation}
+$$
 \epsilon_b V \frac{d\overline{\rho}_g}{dt} = \dot{m} - (1 - \epsilon_b)\rho_s V M_{H_2} \frac{d\overline{n}_a}{dt}
-\end{equation}
+$$
 
-\textbf{Presión en base a la ley de los Gases Ideales \cite{1}}
-\begin{equation}
-P(t) =  \frac{\overline{\rho}_g(t) R T_H(t)}{M_{H_2}}
-\end{equation}
+**Presión en base a la ley de los Gases Ideales [1]**
 
-\textbf{Temperatura media armónica volúmetrica \cite{1}}
-\begin{equation}
+$$
+P(t) = \frac{\overline{\rho}_g(t) R T_H(t)}{M_{H_2}}
+$$
+
+**Temperatura media armónica volumétrica [1]**
+
+$$
 T_H(t) = \left[ \frac{1}{V} \int_V \frac{dV}{T(r,z,t)} \right]^{-1} = \left[ \frac{2}{R_i^2 L} \int_0^L \int_0^{R_i} \frac{r}{T(r,z,t)}\, dr\, dz \right]^{-1}
-\end{equation}
+$$
 
-\textbf{Sub-modelo dinámico para la pared \cite{1}}
-\begin{equation}
+**Sub-modelo dinámico para la pared [1]**
+
+$$
 m_w \hat{c}_{pw} \frac{d\overline{T}_w}{dt} = \frac{k_w A_i \left(\overline{T}(R_i^+, t) - \overline{T}_w\right)}{e/2} - A_o \left(\frac{e/2}{k_w} + \frac{1}{h}\right)^{-1} \left(\overline{T}_w - T_\infty\right)
-\end{equation}
-Para calcular $n_a$ se probaran dos ecuaciones de equilibrio de adsorción:\\ 
-\textbf{Dubinin-Astakhov Modificada \cite{1, 7}} 
-\begin{equation}
-    n_a(T,P) = n_{0}\cdot \text{exp}\left[-\left[\frac{RT}{\alpha+\beta T}\right]^{m} \text{ln}^{m}\left(\frac{P_{ref}}{P}\right)\right], \quad \Delta H = \alpha \left[\text{ln}\left(\frac{n_0}{n_a}\right)\right]^{1/m}
-\end{equation}
+$$
 
-\subsubsection*{Condiciones iniciales}
-Asumiendo que el sistema esta en equilibrio térmico y mecánico inicialmente, se tiene que:\\ 
-\textbf{Temperatura uniforme al interior del tanque \cite{1}}
-\begin{equation}
-    T(r,z,t = 0) = T_0
-\end{equation}
-\textbf{Temperatura de la pared  \cite{1}}
-\begin{equation}
-    T(z,t = 0) = T_{w0} = T_0
-\end{equation}
-\textbf{Presión inicial conocida  \cite{1}}
-\begin{equation}
-    P(t=0) = P_0
-\end{equation}
+Para calcular $n_a$ se probarán dos ecuaciones de equilibrio de adsorción:
 
-\subsubsection*{Condiciones de borde}
-\textbf{Simetría axial en eje central  \cite{1}}
-\begin{equation}
-    \left. \frac{\partial T}{\partial r} \right|_{r=0, z, t} = 0
-\end{equation}
-\textbf{Continuidad del flujo de calor en la interfaz lecho-pared  \cite{1}}
-\begin{equation}
-    - k_{eff} \left. \frac{\partial T}{\partial r} \right|_{r=R^-, z, t} = k_w \frac{T(R^+, z, t) - \overline{T}_w(t)}{e/2}
-\end{equation}
-\textbf{Tapas del tanque no adiabáticas}
-\begin{equation}
-   \left. k_{eff}\frac{\partial T}{\partial z} \right|_{r, z = 0, t} = h (T(r,0,t)-T_{\infty})
-\end{equation}
+**Dubinin-Astakhov Modificada [1, 7]**
 
-\begin{equation}
-   \left. -k_{eff}\frac{\partial T}{\partial z} \right|_{r, z = L, t} = h (T(r,L,t)-T_{\infty})
-\end{equation}
+$$
+n_a(T,P) = n_{0}\cdot \exp\left[-\left[\frac{RT}{\alpha+\beta T}\right]^{m} \ln^{m}\left(\frac{P_{ref}}{P}\right)\right], \quad \Delta H = \alpha \left[\ln\left(\frac{n_0}{n_a}\right)\right]^{1/m}
+$$
+
+### Condiciones iniciales
+
+Asumiendo que el sistema está en equilibrio térmico y mecánico inicialmente, se tiene que:
+
+**Temperatura uniforme al interior del tanque [1]**
+
+$$
+T(r,z,t = 0) = T_0
+$$
+
+**Temperatura de la pared [1]**
+
+$$
+T(z,t = 0) = T_{w0} = T_0
+$$
+
+**Presión inicial conocida [1]**
+
+$$
+P(t=0) = P_0
+$$
+
+### Condiciones de borde
+
+**Simetría axial en eje central [1]**
+
+$$
+\left. \frac{\partial T}{\partial r} \right|_{r=0, z, t} = 0
+$$
+
+**Continuidad del flujo de calor en la interfaz lecho-pared [1]**
+
+$$
+- k_{eff} \left. \frac{\partial T}{\partial r} \right|_{r=R^-, z, t} = k_w \frac{T(R^+, z, t) - \overline{T}_w(t)}{e/2}
+$$
+
+**Tapas del tanque no adiabáticas**
+
+$$
+\left. k_{eff}\frac{\partial T}{\partial z} \right|_{r, z = 0, t} = h (T(r,0,t)-T_{\infty})
+$$
+
+$$
+\left. -k_{eff}\frac{\partial T}{\partial z} \right|_{r, z = L, t} = h (T(r,L,t)-T_{\infty})
+$$
 
 **Descripción del método numérico utilizado en profundidad:**
 . 

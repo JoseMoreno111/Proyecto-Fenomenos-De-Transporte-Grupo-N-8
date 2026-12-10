@@ -20,8 +20,6 @@ Supuestos adoptados para la modelación:
 - Simetría axial: 
 
 Ecuación gobernante y balances relevantes:
-
-\textbf{Ecuación gobernante \cite{1}}
 $$
 C \frac{\partial T}{\partial t} = k_{eff}\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\partial^2 T}{\partial z^2}\right] + \rho_s (1-\epsilon_b)\Delta H\frac{\partial n_a}{\partial t} + \frac{\max(\dot{m},0)}{V}\hat{c}_{pg} (T_{H_{2}}-T) + \epsilon_b \frac{dP}{dt}
 $$
@@ -107,7 +105,7 @@ $$
 **Continuidad del flujo de calor en la interfaz lecho-pared [1]**
 
 $$
-- k_{eff} \left. \frac{\partial T}{\partial r} \right|_{r=R^-, z, t} = k_w \frac{T(R^+, z, t) - \overline{T}_w(t)}{e/2}
+{- k_{eff} \left. \frac{\partial T}{\partial r} \right|_{r=R^-, z, t} = k_w \frac{T(R^+, z, t) - \overline{T}_w(t)}{e/2}}
 $$
 
 **Tapas del tanque no adiabáticas**

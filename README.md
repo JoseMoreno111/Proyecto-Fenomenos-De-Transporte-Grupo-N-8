@@ -2,7 +2,7 @@
 *Pedro de la Barra, José Ignacio Moreno y Lucas Olate - Grupo 8*
 
 **1. Descripción general breve del proyecto y su relevancia sustentable:**
-El hidrógeno verde ($H_2$) se perfila como una de las opciones más prometedoras para descarbonizar sectores \textit{hard to abate} como la siderurgía, el transporte pesado y la aviación [1]. Principalmente, por su alta densidad energética gravimétrica (120 MJ/kg) [2, 3]. No obstante, su baja densidad gravimétrica a condiciones ambientales dificulta su almacenamiento de forma eficiente y segura [2, 4].
+El hidrógeno verde ($H_2$) se perfila como una de las opciones más prometedoras para descarbonizar sectores *hard to abate* como la siderurgía, el transporte pesado y la aviación [1]. Principalmente, por su alta densidad energética gravimétrica (120 MJ/kg) [2, 3]. No obstante, su baja densidad gravimétrica a condiciones ambientales dificulta su almacenamiento de forma eficiente y segura [2, 4].
 
 Para atender dicho desafío, recientemente se propone la alternativa de la fisisorción sobre carbón activado (AX-21) que logra densidades volumétricas comparables a alternativas, como la compresión y la licuefacción criogénica, a presiones menores y con menor riesgo de fugas [4]. Sin embargo, esta nueva solución se enfrenta a la problemática de los *hot spots* en el núcleo del tanque que se producen por la pobre conducción de calor del lecho poroso y la natureleza exotérmica de la adsorción y que provocan una pérdida de la capacidad útil (20 - 25\%) [4, 5, 6].
 

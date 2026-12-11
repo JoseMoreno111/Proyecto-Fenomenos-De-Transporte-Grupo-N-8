@@ -1,7 +1,7 @@
 **Proyecto de Fenómenos de Transporte (IIQ2003) acerca de Almacenamiento de Hidrógeno en adsorbentes porosos**
 *Pedro de la Barra, José Ignacio Moreno y Lucas Olate - Grupo 8*
 
-**Descripción general breve del proyecto y su relevancia sustentable:**
+**1. Descripción general breve del proyecto y su relevancia sustentable:**
 El hidrógeno verde ($H_2$) se perfila como una de las opciones más prometedoras para descarbonizar sectores \textit{hard to abate} como la siderurgía, el transporte pesado y la aviación [1]. Principalmente, por su alta densidad energética gravimétrica (120 MJ/kg) [2, 3]. No obstante, su baja densidad gravimétrica a condiciones ambientales dificulta su almacenamiento de forma eficiente y segura [2, 4].
 
 Para atender dicho desafío, recientemente se propone la alternativa de la fisisorción sobre carbón activado (AX-21) que logra densidades volumétricas comparables a alternativas, como la compresión y la licuefacción criogénica, a presiones menores y con menor riesgo de fugas [4]. Sin embargo, esta nueva solución se enfrenta a la problemática de los *hot spots* en el núcleo del tanque que se producen por la pobre conducción de calor del lecho poroso y la natureleza exotérmica de la adsorción y que provocan una pérdida de la capacidad útil (20 - 25\%) [4, 5, 6].
@@ -10,15 +10,17 @@ Chile ha tomado la bandera de la carbono neutralidad para el 2050 y uno de sus p
 
 A continuación, el presente repositorio estudia la extensión del modelo 1D realizado por Conradie et al. [2] a un modelo 2D transiente que incorpora la conducción axial. Este se resuelve en Python con el método de diferencias finitas en su versión Forward Time - Central Space (FTCS).
 
-**Explicación del sistema físico modelado, con diagrama o esquema descriptivo:**
+**2. Modelo trabajado**
+
+**2.1. Explicación del sistema físico modelado, con diagrama o esquema descriptivo:**
 El modelo contempla un estanque cilíndrico de largo L, radio interior R_i y paredes de acero con espesor reducido, junto con un lecho poroso uniforme de carbón activado (AX-21) [2]. Este modelo opera 3 etapas distintas: (i) Carga y adsorción de $H_2$, (ii) Almacenamiento y (iii) Desorción de $H_2$.
 
 A continuación esta el esquema del tanque con su fluxes respectivos:
 \# Foto
 
-**Justificación de un modelo 2D transiente:** un modelo que considere la conducción axial permite ubicar el *hot spot* al interior del tanque y los gradientes térmicos cerca de los extremos, con un costo menor que un CFD 3D. Se justifica el análisis al interior del tanque por el valor $Bi \approx 3.9 \gg Bi_w$ que significa que la resistencia interna domina por sobre la externa y un valor de $Fo \approx 0.76$ que justifica un estado no estacionario en la operación de recarga.
+**2.2. Justificación de un modelo 2D transiente:** un modelo que considere la conducción axial permite ubicar el *hot spot* al interior del tanque y los gradientes térmicos cerca de los extremos, con un costo menor que un CFD 3D. Se justifica el análisis al interior del tanque por el valor $Bi \approx 3.9 \gg Bi_w$ que significa que la resistencia interna domina por sobre la externa y un valor de $Fo \approx 0.76$ que justifica un estado no estacionario en la operación de recarga.
 
-**Supuestos adoptados para la modelación:**
+**2.3. Supuestos adoptados para la modelación:**
 - **Simetría axial:** se considera que las propiedades no varían en la dirección angular $\theta$, debido a la geometría cilíndrica del estanque, empaquetamiento uniforme del lecho poroso y entrada de gas alineada con eje central, por lo que el sistema queda en función de las componentes r y z.
 - **Presión espacialmente uniforme:** la presión en el sistema depende únicamente del tiempo P(t) acorde a la caracterización experimental realizada por Xiao et al. [6].
 - **Equilibrio térmico local:** el hidrógeno gaseoso y el carbón activado se encuentran a una misma temperatura local, por el reducido tamaño de los pellets y la elevada área superficial [4].
@@ -28,7 +30,7 @@ A continuación esta el esquema del tanque con su fluxes respectivos:
 - **Advección simplificada:** No se resuelve el campo de velocidades del hidrógeno. La contribución energética de la entrada de gas se representa mediante una fuente volumétrica equivalente, siguiendo el modelo original [2].
 - **Submodelo térmico para las paredes del tanque:** considerando las dimensiones del modelo original, la pared de acero tiene un espesor reducido, lo que se traduce en un número de Biot bajo ($Bi_w \ll 0.1$), por lo que se puede asumir temperatura uniforme en todo el espesor metálico y que sólo presenta variación en el tiempo [2].
 
-**Ecuación gobernante y balances relevantes:** 
+**2.4. Ecuación gobernante y balances relevantes:** 
 
 $$
 C \frac{\partial T}{\partial t} = k_{eff}\left[\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\partial^2 T}{\partial z^2}\right] + \rho_s (1-\epsilon_b)\Delta H\frac{\partial n_a}{\partial t} + \frac{\max(\dot{m},0)}{V}\hat{c}_{pg} (T_{H_{2}}-T) + \epsilon_b \frac{dP}{dt}
@@ -82,7 +84,7 @@ $$
 n_a(T,P) = n_{0}\cdot \exp\left[-\left[\frac{RT}{\alpha+\beta T}\right]^{m} \ln^{m}\left(\frac{P_{ref}}{P}\right)\right], \quad \Delta H = \alpha \left[\ln\left(\frac{n_0}{n_a}\right)\right]^{1/m}
 $$
 
-### Condiciones iniciales
+**Condiciones iniciales**
 
 Asumiendo que el sistema está en equilibrio térmico y mecánico inicialmente, se tiene que:
 
@@ -104,7 +106,7 @@ $$
 P(t=0) = P_0
 $$
 
-### Condiciones de borde
+**Condiciones de borde**
 
 **Simetría axial en eje central [2]**
 
@@ -128,24 +130,313 @@ $$
 \left. -k_{eff}\frac{\partial T}{\partial z} \right|_{r, z = L, t} = h (T(r,L,t)-T_{\infty})
 $$
 
-**Descripción del método numérico utilizado en profundidad:**
+**3. Descripción del método numérico utilizado en profundidad:**
+Para resolver el sistema se empleo diferencias finitas explícitas FTCS (Forward Time - Central Space), se prefirió utilizar este método por su practicidad y por entregar de forma explícita $T_{i,j}^{n+1}$ para la conducción axial y radial.
+
+Cabe destacar que perfectamente se puede utilizar un método más sofisticado como BDF o variantes de euler implícito para mejorar el ratio convergencia/costo computacional y evitar la limitación de paso de FTCS.
+
+**3.1. Malla utilizada**
+Se utilizó una malla con $N = 625$, con $N_r = 25$ y $N_z = 25$. Los pasos utilizados fueron de la forma $\Delta r = R_i/N_r - 1$ y $\Delta z = L/N_z - 1$.
+
+**3.2. Discretización de la ecuación gobernante**
+La ecuación gobernante de Conradie et al. [2] fue modificada, agregando la conducción axial y su discretización es la siguiente:
+
+$$
+C_{i,j}^{n}
+\frac{T_{i,j}^{n+1}-T_{i,j}^{n}}{\Delta t}
+={}&
+k_{\mathrm{eff}}
+\left[
+\frac{T_{i+1,j}^{n}-2T_{i,j}^{n}+T_{i-1,j}^{n}}
+{\Delta r^2}
+\right.\\
+&\left.
++\frac{T_{i+1,j}^{n}-T_{i-1,j}^{n}}
+{2r_i\Delta r}
++\frac{T_{i,j+1}^{n}-2T_{i,j}^{n}+T_{i,j-1}^{n}}
+{\Delta z^2}
+\right]\\
+&+\rho_s(1-\epsilon_b)\Delta H_{i,j}^{n}
+\frac{n_{a,i,j}^{n+1}-n_{a,i,j}^{n}}{\Delta t}\\
+&+\frac{\max(\dot{m}^{n},0)}{V}
+\hat{C}_{pg}(T_{H_2}-T_{i,j}^{n})\\
+&+\epsilon_b
+\frac{P^{n+1}-P^{n}}{\Delta t}.
+$$
+
+Para obtener la ecuación explicíta para $T_{i,j}^{n+1}$ se desarrolla la regla de la cadena considerando que $n_a$ depende de la T y P. Entonces, 
+$$
+    \frac{\partial n_a}{\partial t} = \frac{\partial n_a}{\partial T}\frac{\partial T}{\partial t}+ \frac{\partial n_a}{\partial P}\frac{dP}{dt}
+$$
+
+$$
+T_{i,j}^{n+1}
+={}&T_{i,j}^{n}
++\frac{\Delta t}{C_{i,j}^{*,n}}
+\Bigg\{
+k_{\mathrm{eff}}
+\left[
+\frac{T_{i+1,j}^{n}-2T_{i,j}^{n}+T_{i-1,j}^{n}}
+{\Delta r^2}
+\right.\\
+&\left.
++\frac{T_{i+1,j}^{n}-T_{i-1,j}^{n}}
+{2r_i\Delta r}
++\frac{T_{i,j+1}^{n}-2T_{i,j}^{n}+T_{i,j-1}^{n}}
+{\Delta z^2}
+\right]\\
+&+\rho_s(1-\epsilon_b)\Delta H_{i,j}^{n}
+\left.
+\frac{\partial n_a}{\partial P}
+\right|_{T_{i,j}^{n},P^n}
+\frac{P^{n+1}-P^n}{\Delta t}\\
+&+\frac{\max(\dot{m}^{n},0)}{V}
+\hat{C}_{pg}
+(T_{H_2}-T_{i,j}^{n})\\
+&+\epsilon_b
+\frac{P^{n+1}-P^n}{\Delta t}
+\Bigg\}.
+$$
+
+Su forma ya despejada como corresponde es de la forma:
+$$
+T_{i,j}^{n+1}={}&
+\frac{k_{\mathrm{eff}}\Delta t}{C_{i,j}^{*,n}}
+\left(\frac{1}{\Delta r^2}
++\frac{1}{2r_i\Delta r}\right)T_{i+1,j}^{n}\\
+&+\frac{k_{\mathrm{eff}}\Delta t}{C_{i,j}^{*,n}}
+\left(\frac{1}{\Delta r^2}
+-\frac{1}{2r_i\Delta r}\right)T_{i-1,j}^{n}\\
+&+\frac{k_{\mathrm{eff}}\Delta t}
+{C_{i,j}^{*,n}\Delta z^2}T_{i,j+1}^{n}\\
+&+\frac{k_{\mathrm{eff}}\Delta t}
+{C_{i,j}^{*,n}\Delta z^2}T_{i,j-1}^{n}\\
+&+\left[
+1-\frac{2k_{\mathrm{eff}}\Delta t}{C_{i,j}^{*,n}}
+\left(\frac{1}{\Delta r^2}
++\frac{1}{\Delta z^2}\right)
+-\frac{\Delta t\,\max(\dot m^n,0)\hat C_{pg}}
+{C_{i,j}^{*,n}V}
+\right]T_{i,j}^{n}\\
+&+\frac{\Delta t}{C_{i,j}^{*,n}}
+\left[
+\frac{\max(\dot m^n,0)}{V}
+\hat C_{pg}T_{H_2}
++\left(
+\rho_s(1-\epsilon_b)\Delta H_{i,j}^{n}
+\left.\frac{\partial n_a}{\partial P}
+\right|_{i,j}^{n}
++\epsilon_b
+\right)
+\frac{P^{n+1}-P^n}{\Delta t}
+\right].
+$$
+
+Con $C_{i,j}^{*,n}$ de la forma:
+$$
+
+C^{*,n}_{i,j}=C^{n}_{i,j}-\rho_s(1-\epsilon_b)\,\Delta H^{n}_{i,j}
+\left.\frac{\partial n_a}{\partial T}\right|_{T^n_{i,j},P^n}.
+
+$$
+
+Y las siguientes propiedades:
+$$
+C_{i,j}^{n}
+={}&\rho_s(1-\epsilon_b)\hat{C}_{ps}
++\rho_{g,i,j}^{n}\epsilon_b\hat{C}_{pg}\\
+&+n_{a,i,j}^{n}\rho_s(1-\epsilon_b)
+M_{H_2}\hat{C}_{vg}.
+$$
+
+$$
+k_{\mathrm{eff}}
+=(1-\epsilon_b)k_s+\epsilon_b k_g.
+$$
+
+$$
+\rho_{g,i,j}^{n}
+=\frac{P^n M_{H_2}}{RT_{i,j}^{n}}.
+$$
+
+Debido a la naturaleza de la ecuación gobernante, se tiene que la presión esta acoplada, generando un loop de dependencia. Para resolverlo, se utiliza el balance global de masa del sistema y se reescribe la ecuación gobernante de forma conveniente $$ \partial T/ \partial t = a + b dP/dt $$.
+
+Donde a y b son:
+$$
+    a = \frac{1}{C^*}\left[k_{eff} \left(\frac{1}{r} \frac{\partial}{\partial r} \left(r\frac{\partial T}{\partial r}\right) +\frac{\partial^2 T}{\partial z^2}          \right) +\frac{max(\dot{m},0)}{V} \hat{c_{pg}} (T_{H_2}-T)        \right]
+$$
+$$
+    b = \frac{1}{C^*} \left[\rho_s(1-\epsilon_b) \Delta H \frac{\partial n_a}{\partial P} +\epsilon_b     \right]
+$$
+
+Luego, se sustituye aquella $$\partial T / \partial t$$ en la siguiente expresión del balance global de masa:
+
+$$
+\frac{\epsilon_b M_{H_2}}{R} \left(\frac{1}{T_H}\frac{dP}{dt}-       P\left\langle\frac{1}{T^2}\frac{dT}{dt} \right\rangle           \right)
++(1-\epsilon_b)\rho_s M_{H_2} \left[\left\langle\frac{\partial n_a}{\partial T}\frac{\partial T}{\partial t}\right\rangle_V
++\left\langle\frac{\partial n_a}{\partial P}\right\rangle_V\frac{dP}{dt} \right]=\frac{\dot m}{V},
+$$
+
+Y se despeja $$dP/dt$$, para después llegar a un ajuste de la presión por paso de la forma:
+
+$$
+    P^{n+1} = P^{n} + \Delta t \left(\frac{\partial P}{\partial t} \right)^n
+$$
+
+**3.3. Condiciones de borde e iniciales discretizadas**
+
+- **Simetría axial en eje central**
+$$
+\frac{-3T_{0,j}^{n}+4T_{1,j}^{n}-T_{2,j}^{n}}
+{2\Delta r}=0
+$$
+
+$$
+T_{0,j}^{n}
+=\frac{4T_{1,j}^{n}-T_{2,j}^{n}}{3}
+\end{equation}
+$$
+
+$$
+-k_{\mathrm{eff}}
+\frac{3T_{N,j}^{n}-4T_{N-1,j}^{n}+T_{N-2,j}^{n}}
+{2\Delta r}
+=
+\frac{2k_w}{e}
+(T_{N,j}^{n}-T_w^n)
+$$
+
+$$
+T_{N,j}^{n}
+=
+\frac{
+4T_{N-1,j}^{n}-T_{N-2,j}^{n}
++\dfrac{4k_w\Delta r}{e\,k_{\mathrm{eff}}}T_w^n
+}{
+3+\dfrac{4k_w\Delta r}{e\,k_{\mathrm{eff}}}
+}
+$$
+
+**Tapa inferior**
+
+$$
+k_{\mathrm{eff}}
+\frac{-3T_{i,0}^{n}+4T_{i,1}^{n}-T_{i,2}^{n}}
+{2\Delta z}
+=
+h(T_{i,0}^{n}-T_\infty)
+$$
+
+$$
+T_{i,0}^{n}
+=
+\frac{
+4T_{i,1}^{n}-T_{i,2}^{n}
++\dfrac{2h\Delta z}{k_{\mathrm{eff}}}T_\infty
+}{
+3+\dfrac{2h\Delta z}{k_{\mathrm{eff}}}
+}
+$$
+
+**Tapa superior**
 
 
+$$
+-k_{\mathrm{eff}}
+\frac{3T_{i,M}^{n}-4T_{i,M-1}^{n}+T_{i,M-2}^{n}}
+{2\Delta z}
+=
+h(T_{i,M}^{n}-T_\infty)
+$$
+
+$$
+T_{i,M}^{n}
+=
+\frac{
+4T_{i,M-1}^{n}-T_{i,M-2}^{n}
++\dfrac{2h\Delta z}{k_{\mathrm{eff}}}T_\infty
+}{
+3+\dfrac{2h\Delta z}{k_{\mathrm{eff}}}
+}
+$$
+
+**3.4. Estabilidad**
+Como FTCS es un método explícito, la selección de $\Delta t $ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $$ Fo_r + Fo_z \leq 0.5$$, entonces:
+
+$$
+Fo_r=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta r^2},
+\qquad
+Fo_z=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta z^2},
+$$
+
+$$
+\alpha_{\mathrm{eff}}
+=\frac{k_{\mathrm{eff}}}{C^*}.
+$$
+
+Por lo tanto, el paso temporal debe satisfacer:
+$$
+\Delta t\leq
+\frac{1}{
+2\alpha_{\mathrm{eff}}
+\left(
+\frac{1}{\Delta r^2}
++\frac{1}{\Delta z^2} 
+\right) + \frac{max(\dot{m},0) \hat{c}_{pg}}{
+C^{*}V
+}} 
+$$
 
 
-
-
-**Análisis de independencia de grilla que justifique la discretización utilizada:**
+**3.5. Análisis de independencia de grilla que justifique la discretización utilizada:**
 .
 
-**Instrucciones para ejecutar el código (dependencias, librerías, orden de ejecución):** 
+**4. Instrucciones para ejecutar el código (dependencias, librerías, orden de ejecución):** 
 
-Ejecutar el código es simple y sólo se necesita copiar el repositorio localmente a la computadora. Para probar un test, primero se debe colocar el número del test que se quiere estudiar en la sección de "parámetros y constantes". Luego, se debe correr todas las celdas con el botón "Run All" en el caso de usar VS code o correr cada celda manualmente en el orden del notebook.
+Para ejecutar el código, se requiere:
+- Jupyter o VS Code 
+- Python 3.13.9
+- Instalar las librerías: numpy, matplotlib, pandas. En caso de ser necesario.
+- Copiar localmente el repositorio a tu computadora
 
-**Indicar gráficos o tablas que resuman los perfiles obtenidos y sus implicancias físicas:**
-.  
+Para probar un test, primero se debe colocar el número del test que se quiere estudiar en la sección de "**Parámetros y constantes**". Luego, se debe correr todas las celdas con el botón "Run All" en el caso de usar VS code o correr cada celda manualmente en el orden del notebook. El notebook esta estructurado con las notaciones necesarios para entender a que corresponde cada parte.
 
-**Referencias bibliográficas utilizadas en el código:**
+**5. Gráficos o tablas que resuman los perfiles obtenidos y sus implicancias físicas:**
+Todas las figuras obtenidas se pueden encontrar en la carpeta figs del repositorio y están clasificadas según el Test ejecutado.
+
+En cada carpeta, se podrán encontrar 6 tipos de figuras que se detallan a continuación:
+
+Usando de ejemplo al Test 13:
+
+- **evol_axial**: gráfico que muestra la evolución de la temperatura a distintos z con r fijado en 0.
+
+![1](<figs/Test 13/evol_axial.png>) 
+
+- **evol_radial**:gráfico que muestra la evolución de la temperatura a distintos r con z fijado en L/2.
+
+![2](<figs/Test 13/evol_radial.png>) 
+
+- **mapeo_en_x**: mapa de temperatura de todo el tanque en un instante de tiempo x, además incluye adjunto el gráfico de la presión con una recta que indica la presión en ese mismo instante de tiempo x.
+
+![3](<figs/Test 13/mapeo_en_500.png>) 
+
+- **perfil axial_r0**: gráfico que muestra el desglose de temperatura completo para z en r fijado en 0, considere que cada curva corresponde a un instante de tiempo de la simulación.
+
+![4](<figs/Test 13/perfil_axial_r0.png>) 
+
+- **perfil_radial_z2**: gráfico que muestra el desglose de temperatura completo para r en z fijado en L/2, considere que cada curva corresponde a un instante de tiempo de la simulación.
+
+![5](<figs/Test 13/perfil_radial_z2.png>) 
+
+- **perfil_presion**: gráfico que muestra la evolución de la presión en todo el tiempo de operación de la simulación.
+
+![6](<figs/Test 13/perfil_presion.png>) 
+
+
+
+
+
+**6. Referencias bibliográficas utilizadas en el código:**
 
 [1] IRENA. (2023). Creating a global hydrogen market: Certification to enable trade. International Renewable Energy Agency, Abu Dhabi.
 
@@ -167,4 +458,4 @@ Ejecutar el código es simple y sólo se necesita copiar el repositorio localmen
 
 [10] Diario Financiero. (2022). Engie obtiene aprobación ambiental para piloto industrial de hidrógeno verde en Antofagasta. Diario Financiero. \url{https://www.df.cl engie-obtiene-aprobacion-ambiental-para-piloto-industrial-de-hidrogeno}
 
-Declaración de uso de la IA:
+**7. Declaración de uso de la IA:**

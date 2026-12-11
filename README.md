@@ -166,10 +166,7 @@ k_{\mathrm{eff}}
 \end{aligned}
 $$
 
-Para obtener la ecuación explicíta para $T_{i,j}^{n+1}$ se desarrolla la regla de la cadena considerando que $n_a$ depende de la T y P. Entonces, 
-$$
-    \frac{\partial n_a}{\partial t} = \frac{\partial n_a}{\partial T}\frac{\partial T}{\partial t}+ \frac{\partial n_a}{\partial P}\frac{dP}{dt}
-$$
+Para obtener la ecuación explicíta para $T_{i,j}^{n+1}$ se desarrolla la regla de la cadena considerando que $n_a$ depende de la T y P. Entonces, $\frac{\partial n_a}{\partial t} = \frac{\partial n_a}{\partial T}\frac{\partial T}{\partial t}+ \frac{\partial n_a}{\partial P}\frac{dP}{dt}$
 
 $$
 \begin{aligned}
@@ -203,6 +200,7 @@ k_{\mathrm{eff}}
 $$
 
 Su forma ya despejada como corresponde es de la forma:
+
 $$
 \begin{aligned}
 T_{i,j}^{n+1}={}&
@@ -239,14 +237,14 @@ T_{i,j}^{n+1}={}&
 $$
 
 Con $C_{i,j}^{*,n}$ de la forma:
-$$
 
+$$
 C^{*,n}_{i,j}=C^{n}_{i,j}-\rho_s(1-\epsilon_b)\,\Delta H^{n}_{i,j}
 \left.\frac{\partial n_a}{\partial T}\right|_{T^n_{i,j},P^n}.
-
 $$
 
 Y las siguientes propiedades:
+
 $$
 \begin{aligned}
 C_{i,j}^{n}
@@ -267,17 +265,19 @@ $$
 =\frac{P^n M_{H_2}}{RT_{i,j}^{n}}.
 $$
 
-Debido a la naturaleza de la ecuación gobernante, se tiene que la presión esta acoplada, generando un loop de dependencia. Para resolverlo, se utiliza el balance global de masa del sistema y se reescribe la ecuación gobernante de forma conveniente $$\partial T/ \partial t = a + b dP/dt$$.
+Debido a la naturaleza de la ecuación gobernante, se tiene que la presión esta acoplada, generando un loop de dependencia. Para resolverlo, se utiliza el balance global de masa del sistema y se reescribe la ecuación gobernante de forma conveniente $\partial T/ \partial t = a + b dP/dt$.
 
 Donde a y b son:
+
 $$
     a = \frac{1}{C^*}\left[k_{eff} \left(\frac{1}{r} \frac{\partial}{\partial r} \left(r\frac{\partial T}{\partial r}\right) +\frac{\partial^2 T}{\partial z^2}          \right) +\frac{\max(\dot{m},0)}{V} \hat{c}_{pg} (T_{H_2}-T)        \right]
 $$
+
 $$
     b = \frac{1}{C^*} \left[\rho_s(1-\epsilon_b) \Delta H \frac{\partial n_a}{\partial P} +\epsilon_b     \right]
 $$
 
-Luego, se sustituye aquella $$\partial T / \partial t$$ en la siguiente expresión del balance global de masa:
+Luego, se sustituye aquella $\partial T / \partial t$ en la siguiente expresión del balance global de masa:
 
 $$
 \frac{\epsilon_b M_{H_2}}{R} \left(\frac{1}{T_H}\frac{dP}{dt}-       P\left\langle\frac{1}{T^2}\frac{dT}{dt} \right\rangle           \right)
@@ -285,7 +285,7 @@ $$
 +\left\langle\frac{\partial n_a}{\partial P}\right\rangle_V\frac{dP}{dt} \right]=\frac{\dot m}{V},
 $$
 
-Y se despeja $$dP/dt$$, para después llegar a un ajuste de la presión por paso de la forma:
+Y se despeja $dP/dt$, para después llegar a un ajuste de la presión por paso de la forma:
 
 $$
     P^{n+1} = P^{n} + \Delta t \left(\frac{\partial P}{\partial t} \right)^n
@@ -294,6 +294,7 @@ $$
 **3.3. Condiciones de borde e iniciales discretizadas**
 
 - **Simetría axial en eje central**
+
 $$
 \frac{-3T_{0,j}^{n}+4T_{1,j}^{n}-T_{2,j}^{n}}
 {2\Delta r}=0
@@ -347,7 +348,6 @@ $$
 
 **Tapa superior**
 
-
 $$
 -k_{\mathrm{eff}}
 \frac{3T_{i,M}^{n}-4T_{i,M-1}^{n}+T_{i,M-2}^{n}}
@@ -367,6 +367,33 @@ T_{i,M}^{n}
 }
 $$
 
+**3.4. Estabilidad**
+Como FTCS es un método explícito, la selección de $\Delta t $ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $Fo_r + Fo_z \leq 0.5$, entonces:
+
+$$
+Fo_r=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta r^2},
+\qquad
+Fo_z=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta z^2},
+$$
+
+$$
+\alpha_{\mathrm{eff}}
+=\frac{k_{\mathrm{eff}}}{C^*}.
+$$
+
+Por lo tanto, el paso temporal debe satisfacer:
+
+$$
+\Delta t\leq
+\frac{1}{
+2\alpha_{\mathrm{eff}}
+\left(
+\frac{1}{\Delta r^2}
++\frac{1}{\Delta z^2} 
+\right) + \frac{\max(\dot{m},0) \hat{c}_{pg}}{
+C^{*}V
+}}
+$$
 **3.4. Estabilidad**
 Como FTCS es un método explícito, la selección de $\Delta t $ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $$ Fo_r + Fo_z \leq 0.5$$, entonces:
 

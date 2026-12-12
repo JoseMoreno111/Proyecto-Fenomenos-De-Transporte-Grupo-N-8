@@ -168,23 +168,21 @@ $$
 
 Para obtener la ecuación explicíta para $T_{i,j}^{n+1}$ se desarrolla la regla de la cadena considerando que $n_a$ depende de la T y P. Entonces, $\frac{\partial n_a}{\partial t} = \frac{\partial n_a}{\partial T}\frac{\partial T}{\partial t}+ \frac{\partial n_a}{\partial P}\frac{dP}{dt}$
 
-$$
+```math
 \begin{aligned}
 T_{i,j}^{n+1}
 ={}&T_{i,j}^{n}
 +\frac{\Delta t}{C_{i,j}^{*,n}}
-\Bigg\{
+\lbrace
 k_{\mathrm{eff}}
-\left[
+\Bigg[
 \frac{T_{i+1,j}^{n}-2T_{i,j}^{n}+T_{i-1,j}^{n}}
-{\Delta r^2}
-\right.\\
-&\left.
-+\frac{T_{i+1,j}^{n}-T_{i-1,j}^{n}}
+{\Delta r^2}\\
+&+\frac{T_{i+1,j}^{n}-T_{i-1,j}^{n}}
 {2r_i\Delta r}
 +\frac{T_{i,j+1}^{n}-2T_{i,j}^{n}+T_{i,j-1}^{n}}
 {\Delta z^2}
-\right]\\
+\Bigg]\\
 &+\rho_s(1-\epsilon_b)\Delta H_{i,j}^{n}
 \left.
 \frac{\partial n_a}{\partial P}
@@ -195,9 +193,9 @@ k_{\mathrm{eff}}
 (T_{H_2}-T_{i,j}^{n})\\
 &+\epsilon_b
 \frac{P^{n+1}-P^n}{\Delta t}
-\Bigg\}.
+\rbrace.
 \end{aligned}
-$$
+```
 
 Su forma ya despejada como corresponde es de la forma:
 
@@ -293,164 +291,122 @@ $$
 
 **3.3. Condiciones de borde e iniciales discretizadas**
 
-- **Simetría axial en eje central**
+**Simetría axial en eje central**
 
-$$
-\frac{-3T_{0,j}^{n}+4T_{1,j}^{n}-T_{2,j}^{n}}
-{2\Delta r}=0
-$$
+```math
+\frac{-3T_{0,j}^{n}+4T_{1,j}^{n}-T_{2,j}^{n}}{2\Delta r}=0
+```
 
-$$
-T_{0,j}^{n}
-=\frac{4T_{1,j}^{n}-T_{2,j}^{n}}{3}
-$$
+```math
+T_{0,j}^{n}=\frac{4T_{1,j}^{n}-T_{2,j}^{n}}{3}
+```
 
-$$
+**Continuidad del flujo de calor en la interfaz lecho-pared**
+
+```math
 -k_{\mathrm{eff}}
-\frac{3T_{N,j}^{n}-4T_{N-1,j}^{n}+T_{N-2,j}^{n}}
-{2\Delta r}
+\frac{3T_{N,j}^{n}-4T_{N-1,j}^{n}+T_{N-2,j}^{n}}{2\Delta r}
 =
-\frac{2k_w}{e}
-(T_{N,j}^{n}-T_w^n)
-$$
+\frac{2k_w}{e}(T_{N,j}^{n}-T_w^n)
+```
 
-$$
-T_{N,j}^{n}
-=
+```math
+T_{N,j}^{n}=
 \frac{
 4T_{N-1,j}^{n}-T_{N-2,j}^{n}
-+\dfrac{4k_w\Delta r}{e\,k_{\mathrm{eff}}}T_w^n
++\frac{4k_w\Delta r}{e\,k_{\mathrm{eff}}}T_w^n
 }{
-3+\dfrac{4k_w\Delta r}{e\,k_{\mathrm{eff}}}
+3+\frac{4k_w\Delta r}{e\,k_{\mathrm{eff}}}
 }
-$$
+```
 
 **Tapa inferior**
 
-$$
+```math
 k_{\mathrm{eff}}
-\frac{-3T_{i,0}^{n}+4T_{i,1}^{n}-T_{i,2}^{n}}
-{2\Delta z}
+\frac{-3T_{i,0}^{n}+4T_{i,1}^{n}-T_{i,2}^{n}}{2\Delta z}
 =
 h(T_{i,0}^{n}-T_\infty)
-$$
+```
 
-$$
-T_{i,0}^{n}
-=
+```math
+T_{i,0}^{n}=
 \frac{
 4T_{i,1}^{n}-T_{i,2}^{n}
-+\dfrac{2h\Delta z}{k_{\mathrm{eff}}}T_\infty
++\frac{2h\Delta z}{k_{\mathrm{eff}}}T_\infty
 }{
-3+\dfrac{2h\Delta z}{k_{\mathrm{eff}}}
+3+\frac{2h\Delta z}{k_{\mathrm{eff}}}
 }
-$$
+```
 
 **Tapa superior**
 
-$$
+```math
 -k_{\mathrm{eff}}
-\frac{3T_{i,M}^{n}-4T_{i,M-1}^{n}+T_{i,M-2}^{n}}
-{2\Delta z}
+\frac{3T_{i,M}^{n}-4T_{i,M-1}^{n}+T_{i,M-2}^{n}}{2\Delta z}
 =
 h(T_{i,M}^{n}-T_\infty)
-$$
+```
 
-$$
-T_{i,M}^{n}
-=
+```math
+T_{i,M}^{n}=
 \frac{
 4T_{i,M-1}^{n}-T_{i,M-2}^{n}
-+\dfrac{2h\Delta z}{k_{\mathrm{eff}}}T_\infty
++\frac{2h\Delta z}{k_{\mathrm{eff}}}T_\infty
 }{
-3+\dfrac{2h\Delta z}{k_{\mathrm{eff}}}
+3+\frac{2h\Delta z}{k_{\mathrm{eff}}}
 }
-$$
+```
 
 **3.4. Estabilidad**
-Como FTCS es un método explícito, la selección de $\Delta t $ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $Fo_r + Fo_z \leq 0.5$, entonces:
+Como FTCS es un método explícito, la selección de $\Delta t$ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $Fo_r + Fo_z \leq 0.5$, entonces:
 
-$$
+```math
 Fo_r=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta r^2},
 \qquad
 Fo_z=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta z^2},
-$$
+```
 
-$$
+```math
 \alpha_{\mathrm{eff}}
 =\frac{k_{\mathrm{eff}}}{C^*}.
-$$
+```
 
 Por lo tanto, el paso temporal debe satisfacer:
 
-$$
+```math
 \Delta t\leq
 \frac{1}{
 2\alpha_{\mathrm{eff}}
 \left(
 \frac{1}{\Delta r^2}
-+\frac{1}{\Delta z^2} 
-\right) + \frac{\max(\dot{m},0) \hat{c}_{pg}}{
-C^{*}V
-}}
-$$
-**3.4. Estabilidad**
-Como FTCS es un método explícito, la selección de $\Delta t $ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $$ Fo_r + Fo_z \leq 0.5$$, entonces:
-
-$$
-Fo_r=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta r^2},
-\qquad
-Fo_z=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta z^2},
-$$
-
-$$
-\alpha_{\mathrm{eff}}
-=\frac{k_{\mathrm{eff}}}{C^*}.
-$$
-
-Por lo tanto, el paso temporal debe satisfacer:
-$$
-\Delta t\leq
-\frac{1}{
-2\alpha_{\mathrm{eff}}
-\left(
-\frac{1}{\Delta r^2}
-+\frac{1}{\Delta z^2} 
-\right) + \frac{\max(\dot{m},0) \hat{c}_{pg}}{
-C^{*}V
-}} 
-$$
-
-**3.4. Estabilidad**
-Como FTCS es un método explícito, la selección de $\Delta t $ esta condicionada al criterio de estabilidad del número de Fourier que para este caso es $$ Fo_r + Fo_z \leq 0.5$$, entonces:
-
-$$
-Fo_r=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta r^2},
-\qquad
-Fo_z=\frac{\alpha_{\mathrm{eff}}\Delta t}{\Delta z^2},
-$$
-
-$$
-\alpha_{\mathrm{eff}}
-=\frac{k_{\mathrm{eff}}}{C^*}.
-$$
-
-Por lo tanto, el paso temporal debe satisfacer:
-$$
-\Delta t\leq
-\frac{1}{
-2\alpha_{\mathrm{eff}}
-\left(
-\frac{1}{\Delta r^2}
-+\frac{1}{\Delta z^2} 
-\right) + \frac{max(\dot{m},0) \hat{c}_{pg}}{
-C^{*}V
-}} 
-$$
-
++\frac{1}{\Delta z^2}
+\right)
++\frac{\max(\dot{m},0)\hat{c}_{pg}}{C^{*}V}
+}
+```
 
 **3.5. Análisis de independencia de grilla que justifique la discretización utilizada:**
-.
+
+Para determinar si la grilla utilizada es suficientemente fina, se simuló el Test 20 con tres resoluciones distintas: 13 × 13, 25 × 25 y 49 × 49 nodos. En los tres casos se utilizó un paso temporal de 0,0125 s para estudiar únicamente el efecto de la discretización espacial.
+
+| Variable | 13 × 13 | 25 × 25 | 49 × 49 |
+| :--- | :---: | :---: | :---: |
+| Número de nodos | 169 | 625 | 2401 |
+| Temperatura máxima [K] | 320,065 | 320,098 | 320,110 |
+| Temperatura mínima [K] | 272,741 | 272,716 | 272,706 |
+| Presión máxima registrada [MPa] | 9,09107 | 9,09656 | 9,09837 |
+
+Para comparar las grillas se calculó la diferencia máxima de temperatura en los nodos coincidentes y el error relativo máximo de presión. Se fijó como criterio de convergencia que estas diferencias fueran inferiores a 0,5 K y 1 %, respectivamente.
+
+| Indicador | 13 × 13 vs. 25 × 25 | 25 × 25 vs. 49 × 49 |
+| :--- | :---: | :---: |
+| Diferencia máxima de temperatura [K] | 1,0450 | 0,4500 |
+| RMSE de temperatura [K] | 0,1648 | 0,0408 |
+| Error relativo de presión [%] | 0,0603 | 0,0199 |
+| Cumple criterio de convergencia | No | Sí |
+
+Como se puede observar, al pasar de 625 a 2401 nodos las diferencias en temperatura y presión son pequeñas y se encuentran dentro de las tolerancias establecidas. Por esta razón, se optó por utilizar la grilla de 25 × 25 nodos, pues aumentar la resolución supone un mayor costo computacional sin mejorar significativamente los resultados del modelo para el caso estudiado.
 
 **4. Instrucciones para ejecutar el código (dependencias, librerías, orden de ejecución):** 
 

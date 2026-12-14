@@ -450,8 +450,13 @@ Usando de ejemplo al Test 13:
 ![6](<figs/Test 13/perfil_presion.png>) 
 
 
+**Resultados generales**
+Se identifica el comportamiento general del sistema en su operación completa (carga --> almacenamiento --> descarga).
+- Carga: presión sube y lecho se calienta por el carácter exotérmico de la adsorción y el ingreso del $H_2$ a menor temperatura. Se observa en el gráfico de mapeo como el centro es la zona donde se registra la mayor temperatura (*hot spot*).
+- Almacenamiento: la presión tiende a bajar levemente, así como la temperatura, por lo que se favorece la adsorción.
+- Descarga: presión cae y el lecho se enfría por desorción endotérmica. Se identifica al centro como la zona más fría generando un *cold spot*. 
 
-
+Además, con los gráficos anteriores se puede identificar como una carga rápida (Test 17 y 18) genera mayores aumentos de temperatura en el centro que una carga lenta (Test 13 y 20). Lo anterior muestra que el calor de adsorción se libera más rápido de lo que tarda en disiparse.
 
 **6. Referencias bibliográficas utilizadas en el código:**
 
@@ -476,3 +481,5 @@ Usando de ejemplo al Test 13:
 [10] Diario Financiero. (2022). Engie obtiene aprobación ambiental para piloto industrial de hidrógeno verde en Antofagasta. Diario Financiero. \url{https://www.df.cl engie-obtiene-aprobacion-ambiental-para-piloto-industrial-de-hidrogeno}
 
 **7. Declaración de uso de la IA:**
+Para la realización de este proyecto se utilizó Claude Sonnet 5.5. y ChatGPT para la revisión de diferentes apartados como: la redacción del presente informe, la corrección del código, la estructuración del guión del video y la búsqueda de referencias.
+Para más información, la tabla correspondiente, con prompts y reflexiones, se encuentra en el informe del proyecto.

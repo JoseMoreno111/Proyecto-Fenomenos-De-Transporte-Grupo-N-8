@@ -481,5 +481,5 @@ Además, con los gráficos anteriores se puede identificar como una carga rápid
 [10] Diario Financiero. (2022). Engie obtiene aprobación ambiental para piloto industrial de hidrógeno verde en Antofagasta. Diario Financiero. \url{https://www.df.cl engie-obtiene-aprobacion-ambiental-para-piloto-industrial-de-hidrogeno}
 
 **7. Declaración de uso de la IA:**
-Para la realización de este proyecto se utilizó Claude Sonnet 5.5. y ChatGPT para la revisión de diferentes apartados como: la redacción del presente informe, la corrección del código, la estructuración del guión del video y la búsqueda de referencias.
+Para la realización de este proyecto se utilizó Claude Sonnet 5.5., Gemini y ChatGPT para la revisión de diferentes apartados como: la redacción del presente informe, la corrección del código, la estructuración del guión del video y la búsqueda de referencias.
 Para más información, la tabla correspondiente, con prompts y reflexiones, se encuentra en el informe del proyecto.
